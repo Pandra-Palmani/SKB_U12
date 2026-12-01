@@ -1,0 +1,18 @@
+services:
+  skb-u12:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8080:3000"
+    environment:
+      # Team-Code: bekommen alle Eltern zum Registrieren
+      TEAM_CODE: "bitte-aendern"
+      # Admin-Code: nur für die vier Trainer-Admins
+      ADMIN_CODE: "bitte-auch-aendern"
+      # Auf "1" setzen, sobald die App über HTTPS läuft
+      COOKIE_SECURE: "0"
+    volumes:
+      - skb-data:/data
+
+volumes:
+  skb-data:

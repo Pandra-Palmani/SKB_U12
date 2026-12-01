@@ -1,0 +1,365 @@
+{
+ "events": {
+  "s26-01": {
+   "date": "2026-10-31",
+   "place": "Kl. Neusiedl",
+   "team": "Blau",
+   "time": "10:00",
+   "title": "Kl. Neusiedl – Breitenfurt",
+   "type": "Meisterschaft"
+  },
+  "s26-02": {
+   "date": "2026-11-01",
+   "place": "Guntramsdorf",
+   "team": "Blau",
+   "time": "11:00",
+   "title": "Guntramsdorf – Breitenfurt",
+   "type": "Meisterschaft"
+  },
+  "s26-03": {
+   "date": "2026-11-08",
+   "place": "Breitenfurt",
+   "team": "Blau",
+   "time": "10:30",
+   "title": "Breitenfurt – Himberg",
+   "type": "Meisterschaft"
+  },
+  "s26-04": {
+   "date": "2026-11-08",
+   "place": "Breitenfurt",
+   "team": "Weiß",
+   "time": "10:30",
+   "title": "Breitenfurt – Wr. Neudorf",
+   "type": "Meisterschaft"
+  },
+  "s26-05": {
+   "date": "2026-11-10",
+   "place": "LAZ Südstadt",
+   "team": "Blau",
+   "time": "18:00",
+   "title": "LAZ Südstadt – Breitenfurt",
+   "type": "Freundschaftsspiel"
+  },
+  "s26-06": {
+   "date": "2026-11-14",
+   "place": "",
+   "team": "Beide",
+   "time": "14:30",
+   "title": "Hallenturnier Leobersdorf",
+   "type": "Turnier"
+  },
+  "s26-07": {
+   "date": "2026-11-22",
+   "place": "",
+   "team": "Beide",
+   "time": "12:30",
+   "title": "Younion Kids Cup – Trumau",
+   "type": "Turnier"
+  },
+  "s26-08": {
+   "date": "2026-11-29",
+   "place": "",
+   "team": "Beide",
+   "time": "12:30",
+   "title": "Younion Kids Cup – Trumau",
+   "type": "Turnier"
+  },
+  "s26-09": {
+   "date": "2026-11-28",
+   "place": "Brunn",
+   "team": "Weiß",
+   "time": "11:00",
+   "title": "Blitzturnier in Brunn (gg U12/U13 Mädels)",
+   "type": "Meisterschaft"
+  },
+  "s26-10": {
+   "date": "2026-12-05",
+   "place": "",
+   "team": "Beide",
+   "time": "offen",
+   "title": "Hallenturnier – Alt Erlaa",
+   "type": "Turnier"
+  },
+  "s26-11": {
+   "date": "2026-12-19",
+   "place": "",
+   "team": "Beide",
+   "time": "15:00",
+   "title": "Talentos Trophy – 1210 Wien",
+   "type": "Turnier"
+  },
+  "s26-12": {
+   "date": "2026-12-20",
+   "place": "",
+   "team": "Beide",
+   "time": "09:00",
+   "title": "Hallenturnier SK Korneuburg",
+   "type": "Turnier"
+  },
+  "s27-01": {
+   "date": "2027-01-09",
+   "place": "",
+   "team": "Beide",
+   "time": "09:00",
+   "title": "Talentos Trophy – 1210 Wien",
+   "type": "Turnier"
+  },
+  "s27-02": {
+   "date": "2027-01-16",
+   "place": "",
+   "team": "Weiß",
+   "time": "09:00",
+   "title": "Hallenzauber – Maria Anzbach",
+   "type": "Turnier"
+  },
+  "s27-03": {
+   "date": "2027-01-17",
+   "place": "",
+   "team": "Blau",
+   "time": "09:00",
+   "title": "Sumsi Cup – Perchtoldsdorf",
+   "type": "Turnier"
+  },
+  "s27-04": {
+   "date": "2027-01-22",
+   "place": "",
+   "team": "Beide",
+   "time": "17:00",
+   "title": "Next Pro Hallencup – Wilhelmsburg",
+   "type": "Turnier"
+  },
+  "s27-05": {
+   "date": "2027-01-24",
+   "place": "",
+   "team": "Beide",
+   "time": "13:00",
+   "title": "SPG 2000 Hallenturnier – Ritzing",
+   "type": "Turnier"
+  },
+  "s27-06": {
+   "date": "2027-02-06",
+   "place": "",
+   "team": "Beide",
+   "time": "17:30",
+   "title": "Süssenbrunner Hallencup – 1210 Wien",
+   "type": "Turnier"
+  },
+  "s27-07": {
+   "date": "2027-02-13",
+   "place": "",
+   "team": "Beide",
+   "time": "09:00",
+   "title": "Talentos Trophy – 1210 Wien",
+   "type": "Turnier"
+  },
+  "s27-08": {
+   "date": "2027-02-14",
+   "place": "Breitenfurt",
+   "team": "Blau",
+   "time": "12:00",
+   "title": "Breitenfurt – NSK Bratislava",
+   "type": "Freundschaftsspiel"
+  },
+  "s27-09": {
+   "date": "2027-02-20",
+   "place": "",
+   "team": "Beide",
+   "time": "09:00",
+   "title": "Hallenturnier Guntramsdorf (2 Teams)",
+   "type": "Turnier"
+  },
+  "s27-10": {
+   "date": "2027-02-27",
+   "place": "",
+   "team": "Weiß",
+   "time": "19:00",
+   "title": "Hallenzauber – Maria Anzbach",
+   "type": "Turnier"
+  },
+  "s27-11": {
+   "date": "2027-03-14",
+   "place": "",
+   "team": "Beide",
+   "time": "10:00",
+   "title": "Turnier in Würmla (2 Teams)",
+   "type": "Turnier"
+  },
+  "s27-12": {
+   "date": "2027-03-27",
+   "place": "",
+   "team": "Beide",
+   "time": "offen",
+   "title": "Osterturnier WAF Brigittenau",
+   "type": "Turnier"
+  },
+  "s27-13": {
+   "date": "2027-05-15",
+   "place": "",
+   "team": "Beide",
+   "time": "09:00",
+   "title": "Vienna Super Cup – Wienerberg (15.–16.05.)",
+   "type": "Turnier"
+  }
+ },
+ "players": {
+  "pb01": {
+   "name": "Mael Rojas-Gebhardt",
+   "team": "Blau",
+   "nr": 8
+  },
+  "pb02": {
+   "name": "Paul Pfneisl",
+   "team": "Blau",
+   "nr": 19
+  },
+  "pb03": {
+   "name": "Finn Rauch",
+   "team": "Blau",
+   "nr": 6
+  },
+  "pb04": {
+   "name": "Lionel Mangi",
+   "team": "Blau",
+   "nr": 10
+  },
+  "pb05": {
+   "name": "Lukas Bock",
+   "team": "Blau",
+   "nr": 5
+  },
+  "pb06": {
+   "name": "Sergej Jaksch",
+   "team": "Blau",
+   "nr": 7
+  },
+  "pb07": {
+   "name": "Deniz Turac",
+   "team": "Blau",
+   "nr": 15
+  },
+  "pb08": {
+   "name": "Marc Kurzweil",
+   "team": "Blau",
+   "nr": 9
+  },
+  "pb09": {
+   "name": "Korbinian Salomon",
+   "team": "Blau",
+   "nr": 11
+  },
+  "pb10": {
+   "name": "Leo Löffler",
+   "team": "Blau",
+   "nr": 12
+  },
+  "pb11": {
+   "name": "Marin Pepic",
+   "team": "Blau",
+   "nr": 13
+  },
+  "pb12": {
+   "name": "Luca Hammerschmidt",
+   "team": "Blau",
+   "nr": 16
+  },
+  "pw01": {
+   "name": "Rafael-Christian Patzel",
+   "team": "Weiß",
+   "nr": 3
+  },
+  "pw02": {
+   "name": "Timo Biribauer",
+   "team": "Weiß",
+   "nr": 16
+  },
+  "pw03": {
+   "name": "Valentin Presetschnik",
+   "team": "Weiß",
+   "nr": 9
+  },
+  "pw04": {
+   "name": "Leon Brujic",
+   "team": "Weiß",
+   "nr": 13
+  },
+  "pw05": {
+   "name": "Eduard Gabriel Varvari",
+   "team": "Weiß",
+   "nr": 10
+  },
+  "pw06": {
+   "name": "Julian Schilcher",
+   "team": "Weiß",
+   "nr": 17
+  },
+  "pw07": {
+   "name": "Ferdinand Jäger",
+   "team": "Weiß",
+   "nr": 0,
+   "lbl": "Tor"
+  },
+  "pw08": {
+   "name": "Mohammed Zhankhotov",
+   "team": "Weiß",
+   "nr": 6
+  },
+  "pw09": {
+   "name": "Michel Merza",
+   "team": "Weiß",
+   "nr": 4
+  },
+  "pw10": {
+   "name": "Nico Kurzweil",
+   "team": "Weiß",
+   "nr": 7
+  },
+  "pw11": {
+   "name": "Myron Fedorets",
+   "team": "Weiß",
+   "nr": 11
+  },
+  "pw12": {
+   "name": "Filip Ivancic",
+   "team": "Weiß",
+   "nr": 0
+  },
+  "pw13": {
+   "name": "Moritz Frank",
+   "team": "Weiß",
+   "nr": 12
+  },
+  "pw14": {
+   "name": "Christian Popescu",
+   "team": "Weiß",
+   "nr": 14
+  },
+  "pw15": {
+   "name": "Fanourius Misirlakis",
+   "team": "Weiß",
+   "nr": 0
+  },
+  "pw16": {
+   "name": "Luca Kreißig",
+   "team": "Weiß",
+   "nr": 0
+  }
+ },
+ "config": {
+  "admins": {
+   "names": [
+    "Patrick Kurzweil",
+    "Manfred Mangi",
+    "Herbert Jaksch",
+    "Dominik Rauch"
+   ]
+  },
+  "links": {
+   "map": {
+    "patrick kurzweil": [
+     "pb08",
+     "pw10"
+    ]
+   }
+  }
+ }
+}

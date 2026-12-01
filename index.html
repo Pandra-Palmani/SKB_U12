@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SKB U12 – Team-App</title>
+<style>
+:root{--blue:#0b4fb3;--blue2:#1e6fe0;--bg:#f2f6fd;--card:#fff;--text:#0f2447;--muted:#5b6b8a;--line:#dbe5f5;--soft:#e6efff;--ok:#1b8f4e;--maybe:#c98a00;--no:#c63d3d;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--cM:#0b4fb3;--cF:#12935f;--cT:#ffc83d;--onC:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1630;--card:#13244a;--text:#eaf1ff;--muted:#9db2d8;--line:#233a6b;--soft:#1b3366;--ok:#4cc27f;--maybe:#e8b230;--no:#ef7b7b;--cM:#4a93ff;--cF:#3ccf91;--cT:#ffc83d;--onC:#0b1630;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1630;--card:#13244a;--text:#eaf1ff;--muted:#9db2d8;--line:#233a6b;--soft:#1b3366;--ok:#4cc27f;--maybe:#e8b230;--no:#ef7b7b;--cM:#4a93ff;--cF:#3ccf91;--cT:#ffc83d;--onC:#0b1630;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+header{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;padding:18px 16px 22px;border-radius:0 0 22px 22px}
+header h1{margin:0;font-size:22px}header p{margin:2px 0 0;opacity:.85;font-size:14px}
+main{max-width:640px;margin:0 auto;padding:14px}
+h2{font-size:15px;color:var(--blue2);text-transform:uppercase;letter-spacing:.05em;margin:18px 4px 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px;box-shadow:0 1px 3px rgba(11,79,179,.08)}
+.row{display:flex;gap:12px;align-items:center}.grow{flex:1;min-width:0}
+.date{width:54px;flex:none;text-align:center;background:var(--soft);border-radius:12px;padding:6px 0;color:var(--blue2)}
+.date b{display:block;font-size:22px;line-height:1.1}.date span{font-size:12px;text-transform:uppercase}
+.t{font-weight:700}.m{color:var(--muted);font-size:14px}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;margin:4px 4px 0 0}
+.c-Meisterschaft{background:var(--cM);color:var(--onC)}.c-Freundschaftsspiel{background:var(--cF);color:var(--onC)}.c-Turnier{background:var(--cT);color:#3a2a00}.c-team{background:var(--soft);color:var(--text)}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px}
+.f{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--text);padding:8px 14px;border-radius:99px;font:inherit;font-size:14px}
+.f.on{background:var(--blue2);border-color:var(--blue2);color:#fff}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;border:0;background:none;color:var(--muted);padding:10px 0 8px;font:inherit;font-size:12px}
+nav button span{display:block;font-size:22px}nav button.on{color:var(--blue2);font-weight:700}
+button.v{flex:1;border:2px solid var(--line);background:var(--card);color:var(--text);border-radius:12px;padding:11px 4px;font:inherit;font-size:14px;font-weight:600}
+button.v.on.ja{background:var(--ok);border-color:var(--ok);color:#fff}button.v.on.vl{background:var(--maybe);border-color:var(--maybe);color:#fff}button.v.on.ne{background:var(--no);border-color:var(--no);color:#fff}
+button.v:disabled{opacity:.5}
+select,input{width:100%;font:inherit;padding:11px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);margin-top:8px}
+button.go{width:100%;margin-top:10px;background:var(--blue2);color:#fff;border:0;border-radius:12px;padding:12px;font:inherit;font-weight:700}
+.x{border:0;background:none;color:var(--no);font-size:20px;padding:6px}
+.nr{width:36px;height:36px;border-radius:50%;background:var(--blue2);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.empty{text-align:center;color:var(--muted);padding:26px 10px}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;display:flex;margin:10px 0 6px}
+.bar i{display:block}
+details summary{cursor:pointer;font-weight:600;color:var(--blue2);padding:6px 2px}
+.sum{display:flex;gap:12px;font-size:13px;font-weight:600}
+.names{font-size:13px;color:var(--muted);margin-top:4px}
+.card.mine{background:var(--soft);box-shadow:0 0 0 2px var(--blue2)}
+.star{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;margin:4px 4px 0 0;background:var(--blue2);color:#fff}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:3px;margin-bottom:10px}
+.seg button{flex:1;border:0;background:none;color:var(--text);padding:9px;border-radius:10px;font:inherit;font-weight:600}
+.seg button.on{background:var(--blue2);color:#fff}
+.nv{display:flex;align-items:center;justify-content:space-between;margin:6px 0 10px}
+.nv button{border:0;background:var(--soft);color:var(--blue2);width:42px;height:42px;border-radius:12px;font-size:22px}
+.nv b{font-size:18px}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.g .h{font-size:12px;color:var(--muted);padding:2px 0}
+.g .d{aspect-ratio:1;border-radius:10px;background:var(--card);border:1px solid var(--line);font:inherit;font-size:14px;padding:3px 0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:var(--text)}
+.g .o{visibility:hidden}.g .on{outline:2px solid var(--blue2)}.g .td{border-color:var(--blue2);font-weight:700}
+.dots{display:flex;gap:2px;height:8px}.dots i{width:7px;height:7px;border-radius:50%}
+.y{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.mm{text-align:left;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:14px;padding:12px;font:inherit}
+.mm b{display:block;color:var(--blue2)}
+.k{display:flex;gap:12px;font-size:12px;color:var(--muted);margin:8px 2px;flex-wrap:wrap}.k i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+.tm-Blau{background:#cfe2ff;color:#0f2447;border:1.5px solid #1e6fe0}
+.tm-Weiß{background:#fff;color:#0f2447;border:1.5px solid #9bb3d9}
+.tm-Beide{background:linear-gradient(90deg,#cfe2ff 50%,#fff 50%);color:#0f2447;border:1.5px solid #5b8fd9}
+textarea{width:100%;font:inherit;padding:11px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);margin-top:8px}
+.ov{position:fixed;inset:0;background:rgba(5,15,40,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{position:relative;background:var(--bg);width:100%;max-width:640px;max-height:92%;overflow:auto;border-radius:22px 22px 0 0;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.map{height:220px;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin:8px 0;background:var(--soft)}
+.map iframe{width:100%;height:100%;border:0}
+.nav{display:block;text-align:center;text-decoration:none;background:var(--blue2);color:#fff;border-radius:12px;padding:12px;font-weight:700}
+.close{position:absolute;right:8px;top:8px;font-size:22px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><h1>⚽ SKB U12</h1><p>Spiele, Turniere &amp; Kader – alles an einem Ort</p></header>
+<main id="app"></main>
+<div id="modal"></div>
+<nav>
+<button data-t="cal" class="on"><span>📅</span>Termine</button>
+<button data-t="ov"><span>🗓️</span>Übersicht</button>
+<button data-t="vote"><span>🗳️</span>Abstimmung</button>
+<button data-t="squad"><span>👥</span>Kader</button>
+<button data-t="set" id="nav-set" hidden><span>⚙️</span>Admin</button>
+</nav>
+<script src="/shim.js"></script>
+<script>
+const TEAMS={Blau:"SKB U12 Blau",Weiß:"SKB U12 Weiß"};
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const S={events:[],players:[],votes:[],comments:[],config:[],banned:[]};
+let tab="cal",filter="all",admin=false,pEdit=false,isOwn=false,db=null,me="",ovMode="m",vy=new Date().getFullYear(),vm=new Date().getMonth(),vd="";
+let regKids=[""],regF="",regL="",selKids={};
+const ld={};
+const norm=s=>String(s||"").trim().toLowerCase().split(/ +/).join(" ");
+const reg=()=>{const d=S.votes.find(v=>v.id===me);return !!(d&&d.first&&d.last&&myKids().length)};
+const myName=()=>{const d=S.votes.find(v=>v.id===me);return d&&d.first?d.first+" "+d.last:""};
+const admNames=()=>{const a=S.config.find(x=>x.id==="admins");return a&&a.names};
+const calcAdmin=()=>{const n=admNames();admin=isOwn||(pEdit&&(!n||n.some(x=>norm(x)===norm(myName()))));const b=document.getElementById("nav-set");if(b)b.hidden=!admin};
+const banned=()=>S.banned.some(b=>b.id===me);
+const bannedView=()=>`<div class="card empty">Dein Zugang wurde vom Trainer-Team entfernt. Bei Fragen wende dich bitte an die Trainer.</div>`;
+const myDoc=()=>S.votes.find(v=>v.id===me);
+const kidIds=d=>{const l=S.config.find(x=>x.id==="links"),lk=(l&&l.map&&l.map[norm((d.first||"")+" "+(d.last||""))])||[];return[...new Set([...(d.players||(d.player?[d.player]:[])),...lk])]};
+const myKids=()=>{const d=myDoc();return d?kidIds(d).map(i=>S.players.find(p=>p.id===i)).filter(Boolean):[]};
+const myP=()=>myKids()[0];
+const kidsFor=e=>{const r=roster(e);return myKids().filter(k=>r.some(q=>q.id===k.id))};
+const roster=e=>e.squad?S.players.filter(q=>e.squad.includes(q.id)):S.players.filter(q=>e.team==="Beide"||q.team===e.team);
+const elig=e=>kidsFor(e).length>0;
+const mineEv=e=>myKids().length>0&&elig(e);
+const stat=(eid,pid)=>{let r=null;S.votes.forEach(d=>{if(!kidIds(d).includes(pid))return;let x=d.v&&d.v[eid];if(x&&x.s===undefined)x=x[pid];else if(x&&d.player&&d.player!==pid)x=null;if(x&&(!r||x.t>r.t))r=x});return r&&r.s};
+const today=new Date().toISOString().slice(0,10);
+const dt=e=>new Date(e.date+"T12:00");
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const col=n=>db.collection(n);
+
+const tf=t=>/^\d/.test(t)?esc(t)+" Uhr":esc(t);
+function evCard(e,past){
+  const d=dt(e),isT=e.date>=today&&(elig(e)||(admin&&!myP()));
+  const tm=e.team==="Beide"?"Beide Teams":TEAMS[e.team];
+  return `<div class="card row ${mineEv(e)?"mine":""}" data-open="${esc(e.id)}" style="cursor:pointer;border-left:6px solid ${TC[e.type]};${past?"opacity:.6":""}"><div class="date tm-${esc(e.team)}"><b>${d.getDate()}</b><span>${d.toLocaleDateString("de-DE",{month:"short"})}</span></div>
+  <div class="grow"><div class="t">${esc(e.title)}</div>
+  <div class="m">${d.toLocaleDateString("de-DE",{weekday:"long"})}${e.time?", "+tf(e.time):""}${e.place?" · "+esc(e.place):""}</div>
+  <span class="chip c-${esc(e.type)}">${esc(e.type)}</span><span class="chip tm-${esc(e.team)}">${esc(tm)}</span>${mineEv(e)?`<span class="star">⭐ ${kidsFor(e).map(k=>esc(k.name.split(" ")[0])).join(" & ")}</span>`:""}
+  ${isT?`<a href="#" data-go="${esc(e.id)}" style="font-size:13px;margin-left:4px;color:var(--blue2);font-weight:600">Abstimmen →</a>`:""}</div>
+  ${admin?`<button class="x" data-del="events/${esc(e.id)}" aria-label="Löschen">🗑</button>`:""}</div>`;
+}
+function viewCal(){
+  const all=[...S.events].sort((a,b)=>(a.date+(a.time||"")).localeCompare(b.date+(b.time||"")));
+  const list=all.filter(e=>filter==="all"||e.type===filter);
+  const up=list.filter(e=>e.date>=today),past=list.filter(e=>e.date<today).reverse();
+  let h=`<div class="filters">${[["all","Alle"],["Meisterschaft","Meisterschaft"],["Freundschaftsspiel","Freundschaft"],["Turnier","Turniere"]].map(([k,l])=>`<button class="f ${filter===k?"on":""}" data-f="${k}">${l}</button>`).join("")}</div>`;
+  let last="";
+  up.forEach(e=>{const m=dt(e).toLocaleDateString("de-DE",{month:"long",year:"numeric"});if(m!==last){h+=`<h2>${m}</h2>`;last=m}h+=evCard(e)});
+  if(!up.length)h+=`<div class="empty">Noch keine kommenden Termine.${admin?"<br>Lege unten den ersten Termin an.":""}</div>`;
+  if(past.length)h+=`<details><summary>Vergangene Termine (${past.length})</summary>${past.map(e=>evCard(e,1)).join("")}</details>`;
+  if(admin)h+=`<h2>Termin hinzufügen</h2><div class="card"><input id="ev-title" placeholder="Titel, z. B. „SV Beispiel – SKB U12“"><input id="ev-date" type="date"><input id="ev-time" type="time"><input id="ev-place" placeholder="Spielort (Adresse)"><input id="ev-maps" placeholder="Google-Maps-Link (optional)"><input id="ev-coach" placeholder="Trainer bei diesem Spiel"><select id="ev-type"><option>Meisterschaft</option><option>Freundschaftsspiel</option><option>Turnier</option></select><select id="ev-team"><option value="Blau">SKB U12 Blau</option><option value="Weiß">SKB U12 Weiß</option><option value="Beide">Beide Teams</option></select><button class="go" id="ev-add">Termin speichern</button></div>`;
+  return h;
+}
+const TC={Meisterschaft:"var(--cM)",Freundschaftsspiel:"var(--cF)",Turnier:"var(--cT)"};
+const MN=n=>new Date(2000,n,1).toLocaleDateString("de-DE",{month:"long"});
+const pad=n=>String(n).padStart(2,"0");
+const dots=l=>[...new Set(l.map(e=>e.type))].map(t=>`<i style="background:${TC[t]}"></i>`).join("");
+function viewOv(){
+  const ev=S.events.filter(e=>filter==="all"||e.type===filter).sort((a,b)=>(a.date+(a.time||"")).localeCompare(b.date+(b.time||"")));
+  const chips=`<div class="filters">${[["all","Alle"],["Meisterschaft","Meisterschaft"],["Freundschaftsspiel","Freundschaft"],["Turnier","Turniere"]].map(([k,l])=>`<button class="f ${filter===k?"on":""}" data-f="${k}">${l}</button>`).join("")}</div>`;
+  const seg=`<div class="seg"><button data-om="m" class="${ovMode==="m"?"on":""}">Monat</button><button data-om="y" class="${ovMode==="y"?"on":""}">Jahr</button></div>`;
+  const key=`<div class="k">${Object.keys(TC).map(t=>`<span><i style="background:${TC[t]}"></i>${t}</span>`).join("")}</div>`;
+  const pre=vy+"-"+pad(vm+1);
+  if(ovMode==="y"){
+    let h=seg+chips+`<div class="nv"><button data-nav="-12">‹</button><b>${vy}</b><button data-nav="12">›</button></div>${key}<div class="y">`;
+    for(let m=0;m<12;m++){const l=ev.filter(e=>e.date.startsWith(vy+"-"+pad(m+1)));
+      h+=`<button class="mm" data-mon="${m}"><b>${MN(m)}</b><span class="m">${l.length?l.length+(l.length>1?" Termine":" Termin"):"–"}</span><div class="dots" style="margin-top:6px">${dots(l)}</div></button>`}
+    return h+"</div>";
+  }
+  const off=(new Date(vy,vm,1).getDay()+6)%7,dim=new Date(vy,vm+1,0).getDate();
+  let h=seg+chips+`<div class="nv"><button data-nav="-1">‹</button><b>${MN(vm)} ${vy}</b><button data-nav="1">›</button></div>${key}<div class="g">`+["Mo","Di","Mi","Do","Fr","Sa","So"].map(x=>`<div class="h">${x}</div>`).join("");
+  for(let i=0;i<off;i++)h+=`<div class="d o"></div>`;
+  for(let d=1;d<=dim;d++){const ds=pre+"-"+pad(d);
+    h+=`<button class="d ${ds===today?"td":""} ${ds===vd?"on":""}" data-day="${ds}">${d}<span class="dots">${dots(ev.filter(e=>e.date===ds))}</span></button>`}
+  h+="</div>";
+  const day=vd.startsWith(pre)&&vd,l=ev.filter(e=>day?e.date===day:e.date.startsWith(pre));
+  h+=`<h2>${day?new Date(day+"T12:00").toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"}):"Alle Termine im "+MN(vm)}</h2>`;
+  return h+(l.length?l.map(e=>evCard(e)).join(""):`<div class="empty">Keine Termine.</div>`);
+}
+function onboard(){
+  const pl=S.players;
+  if(!pl.length)return `<div class="card empty">Der Kader ist noch leer. Sobald der Trainer die Spieler eingetragen hat, kannst du hier dein Kind auswählen.</div>`;
+  const opt=(t,k)=>`<optgroup label="${TEAMS[t]}">${pl.filter(p=>p.team===t).sort((a,b)=>a.name.localeCompare(b.name)).map(p=>`<option value="${esc(p.id)}" ${p.id===k?"selected":""}>${esc(p.name)}</option>`).join("")}</optgroup>`;
+  return `<h2>Willkommen!</h2><div class="card"><div class="t">Anmeldung (einmalig)</div><div class="m">Danach kannst du für alle Termine deines Kindes abstimmen. Deine Angaben werden gespeichert, du meldest dich nur einmal an. Bitte Namen und Kind sorgfältig wählen – später können nur die Trainer das ändern.</div><input id="reg-first" placeholder="Vorname" autocomplete="given-name" value="${esc(regF)}"><input id="reg-last" placeholder="Nachname" autocomplete="family-name" value="${esc(regL)}">${regKids.map((k,i)=>`<select class="pick" data-pi="${i}"><option value="">– Kind ${i+1} auswählen –</option>${opt("Blau",k)}${opt("Weiß",k)}</select>`).join("")}<button class="f" id="reg-more" style="margin-top:8px">＋ Weiteres Kind</button><button class="go" id="pick-ok">Bestätigen</button></div>`;
+}
+function viewVote(){return viewVoteN()}
+function viewVoteN(){
+  if(!db||!me)return `<div class="empty">Bitte anmelden.</div>`;
+  const ks=myKids(),ic={ja:"✅",vl:"🤔",ne:"❌"};
+  const ts=S.events.filter(e=>e.date>=today).sort((a,b)=>(a.date+(a.time||"")).localeCompare(b.date+(b.time||"")));
+  let h=ks.length?`<h2>Abstimmung für ${ks.map(k=>esc(k.name.split(" ")[0])).join(" & ")}</h2><div class="m" style="margin:0 4px 10px">Du siehst alle Termine. Hervorgehobene Termine (⭐) sind die deines Kindes – nur dafür kannst du abstimmen.</div>`:`<h2>Abstimmungsstand</h2><details><summary>Als Elternteil anmelden</summary>${onboard()}</details>`;
+  if(!ts.length)h+=`<div class="empty">Aktuell stehen keine Termine zur Abstimmung an.</div>`;
+  ts.forEach(e=>{
+    const pl=roster(e),el=kidsFor(e),sel=(selKids[e.id]||el.map(k=>k.id)).filter(i=>el.some(k=>k.id===i));
+    const by=s=>pl.filter(q=>stat(e.id,q.id)===s).map(q=>q.name.split(" ")[0]);
+    const ja=by("ja"),vl=by("vl"),ne=by("ne"),n=Math.max(pl.length,1);
+    const open=pl.filter(q=>!stat(e.id,q.id)).map(q=>q.name.split(" ")[0]);
+    const ss=sel.map(i=>stat(e.id,i)),mine=ss.length&&ss.every(x=>x===ss[0])?ss[0]:null;
+    const chips=el.length>1?`<div class="m" style="margin-top:10px">Wer nimmt teil? Tippe auf ein Kind, um es an- oder abzuwählen.</div><div class="filters">${el.map(k=>`<button class="f ${sel.includes(k.id)?"on":""}" data-kid="${esc(e.id)}|${esc(k.id)}">${esc(k.name.split(" ")[0])}${stat(e.id,k.id)?" "+ic[stat(e.id,k.id)]:""}</button>`).join("")}</div>`:"";
+    h+=`<div class="card ${el.length?"mine":""}" id="t-${esc(e.id)}" style="border-left:6px solid ${TC[e.type]}"><div class="t">${esc(e.title)}</div><div class="m">${dt(e).toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"})}${e.time?", "+tf(e.time):""}${e.place?" · "+esc(e.place):""}</div><span class="chip c-${esc(e.type)}">${esc(e.type)}</span><span class="chip tm-${esc(e.team)}">${e.team==="Beide"?"Beide Teams":TEAMS[e.team]}</span>${el.length?`<span class="star">⭐ ${el.map(k=>esc(k.name.split(" ")[0])).join(" & ")}</span>`:(ks.length?`<div class="m" style="margin-top:8px">Dein Kind steht bei diesem Termin nicht im Kader – nur ansehen.</div>`:"")}${chips}
+    <div class="row" style="margin-top:10px">${[["ja","✅ Kann"],["vl","🤔 Vielleicht"],["ne","❌ Kann nicht"]].map(([k,l])=>`<button class="v ${k} ${mine===k?"on":""}" data-vote="${esc(e.id)}|${k}" ${sel.length?"":"disabled"}>${l}</button>`).join("")}</div>
+    <div class="bar"><i style="width:${ja.length/n*100}%;background:var(--ok)"></i><i style="width:${vl.length/n*100}%;background:var(--maybe)"></i><i style="width:${ne.length/n*100}%;background:var(--no)"></i></div>
+    <div class="sum"><span style="color:var(--ok)">${ja.length} Ja</span><span style="color:var(--maybe)">${vl.length} Vielleicht</span><span style="color:var(--no)">${ne.length} Nein</span><span class="m">${open.length} offen</span></div>
+    <details><summary>Wer kommt?</summary>${ja.length?`<div class="names">✅ ${ja.map(esc).join(", ")}</div>`:""}${vl.length?`<div class="names">🤔 ${vl.map(esc).join(", ")}</div>`:""}${ne.length?`<div class="names">❌ ${ne.map(esc).join(", ")}</div>`:""}${open.length?`<div class="names">Noch offen: ${open.map(esc).join(", ")}</div>`:""}</details></div>`;
+  });
+  return h;
+}
+function viewVoteP(){
+  if(!db||!me)return `<div class="empty">Bitte anmelden.</div>`;
+  const p=myP();
+  const ts=S.events.filter(e=>e.date>=today&&(p?elig(e):admin)).sort((a,b)=>(a.date+(a.time||"")).localeCompare(b.date+(b.time||"")));
+  let h=p?`<h2>Abstimmung für ${esc(p.name)}</h2><div class="m" style="margin:0 4px 10px">${TEAMS[p.team]} – du siehst die Termine deines Teams und die für beide Teams.</div>`:`<h2>Abstimmungsstand</h2><details><summary>Als Elternteil anmelden</summary>${onboard()}</details>`;
+  if(!ts.length)h+=`<div class="empty">Aktuell stehen keine Termine zur Abstimmung an.</div>`;
+  ts.forEach(e=>{
+    const pl=roster(e);
+    const by=s=>pl.filter(q=>stat(e.id,q.id)===s).map(q=>q.name.split(" ")[0]);
+    const ja=by("ja"),vl=by("vl"),ne=by("ne"),n=Math.max(pl.length,1);
+    const mine=p&&stat(e.id,p.id);
+    const open=pl.filter(q=>!stat(e.id,q.id)).map(q=>q.name.split(" ")[0]);
+    h+=`<div class="card" id="t-${esc(e.id)}" style="border-left:6px solid ${TC[e.type]}"><div class="t">${esc(e.title)}</div><div class="m">${dt(e).toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"})}${e.time?", "+tf(e.time):""}${e.place?" · "+esc(e.place):""}</div><span class="chip c-${esc(e.type)}">${esc(e.type)}</span><span class="chip tm-${esc(e.team)}">${e.team==="Beide"?"Beide Teams":TEAMS[e.team]}</span>
+    <div class="row" style="margin-top:10px">${[["ja","✅ Kann"],["vl","🤔 Vielleicht"],["ne","❌ Kann nicht"]].map(([k,l])=>`<button class="v ${k} ${mine===k?"on":""}" data-vote="${esc(e.id)}|${k}" ${p?"":"disabled"}>${l}</button>`).join("")}</div>
+    <div class="bar"><i style="width:${ja.length/n*100}%;background:var(--ok)"></i><i style="width:${vl.length/n*100}%;background:var(--maybe)"></i><i style="width:${ne.length/n*100}%;background:var(--no)"></i></div>
+    <div class="sum"><span style="color:var(--ok)">${ja.length} Ja</span><span style="color:var(--maybe)">${vl.length} Vielleicht</span><span style="color:var(--no)">${ne.length} Nein</span><span class="m">${open.length} offen</span></div>
+    <details><summary>Wer kommt?</summary>${ja.length?`<div class="names">✅ ${ja.map(esc).join(", ")}</div>`:""}${vl.length?`<div class="names">🤔 ${vl.map(esc).join(", ")}</div>`:""}${ne.length?`<div class="names">❌ ${ne.map(esc).join(", ")}</div>`:""}${open.length?`<div class="names">Noch offen: ${open.map(esc).join(", ")}</div>`:""}</details></div>`;
+  });
+  return h;
+}
+function viewVoteOld(){
+  const ts=S.events.filter(e=>e.type==="Turnier"&&e.date>=today).sort((a,b)=>a.date.localeCompare(b.date));
+  const pl=[...S.players].sort((a,b)=>a.name.localeCompare(b.name));
+  let h=`<h2>Mein Kind</h2><div class="card"><div class="m">Wähle dein Kind, dann kannst du bei jedem Turnier abstimmen.</div><select id="child"><option value="">– Kind auswählen –</option>${pl.map(p=>`<option value="${esc(p.id)}" ${p.id===child?"selected":""}>${esc(p.name)} (${p.team})</option>`).join("")}</select></div>`;
+  if(!pl.length)h+=`<div class="empty">Der Kader ist noch leer – bitte zuerst Spieler im Reiter „Kader“ eintragen.</div>`;
+  if(!ts.length)h+=`<div class="empty">Aktuell stehen keine Turniere zur Abstimmung an.</div>`;
+  ts.forEach(e=>{
+    const vs=S.votes.filter(v=>v.event===e.id&&pl.some(p=>p.id===v.player));
+    const by=s=>vs.filter(v=>v.status===s).map(v=>pl.find(p=>p.id===v.player).name.split(" ")[0]);
+    const ja=by("ja"),vl=by("vl"),ne=by("ne"),n=Math.max(pl.length,1);
+    const mine=(vs.find(v=>v.player===child)||{}).status;
+    const open=pl.filter(p=>!vs.some(v=>v.player===p.id)).map(p=>p.name.split(" ")[0]);
+    h+=`<div class="card" id="t-${esc(e.id)}"><div class="t">${esc(e.title)}</div><div class="m">${dt(e).toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"})}${e.time?", "+tf(e.time):""}${e.place?" · "+esc(e.place):""}</div>
+    <div class="row" style="margin-top:10px">${[["ja","✅ Kann"],["vl","🤔 Vielleicht"],["ne","❌ Kann nicht"]].map(([k,l])=>`<button class="v ${k} ${mine===k?"on":""}" data-vote="${esc(e.id)}|${k}" ${child?"":"disabled"}>${l}</button>`).join("")}</div>
+    <div class="bar"><i style="width:${ja.length/n*100}%;background:var(--ok)"></i><i style="width:${vl.length/n*100}%;background:var(--maybe)"></i><i style="width:${ne.length/n*100}%;background:var(--no)"></i></div>
+    <div class="sum"><span style="color:var(--ok)">${ja.length} Ja</span><span style="color:var(--maybe)">${vl.length} Vielleicht</span><span style="color:var(--no)">${ne.length} Nein</span><span class="m">${open.length} offen</span></div>
+    <details><summary>Wer kommt?</summary>${ja.length?`<div class="names">✅ ${ja.map(esc).join(", ")}</div>`:""}${vl.length?`<div class="names">🤔 ${vl.map(esc).join(", ")}</div>`:""}${ne.length?`<div class="names">❌ ${ne.map(esc).join(", ")}</div>`:""}${open.length?`<div class="names">Noch offen: ${open.map(esc).join(", ")}</div>`:""}</details></div>`;
+  });
+  return h;
+}
+function viewSet(){return viewSet0()+viewAdm()}
+function viewAdm(){
+  const n=admNames()||[],regs=S.votes.filter(d=>d.first),key=d=>norm(d.first+" "+d.last);
+  let h=`<h2>Admins</h2>`+(n.length?n.map((x,i)=>`<div class="card row"><div class="grow"><div class="t">${esc(x)}</div><div class="m">${regs.some(d=>key(d)===norm(x))?"angemeldet":"noch nicht angemeldet"}</div></div><button class="f" data-demote="${i}">Zu Mitwirkenden</button></div>`).join(""):`<div class="card empty">Keine Admins eingetragen.</div>`);
+  const cand=regs.filter(d=>!n.some(x=>norm(x)===key(d)));
+  if(cand.length)h+=`<div class="card"><div class="m">Weiteren Admin ernennen:</div><select id="adm-add">${cand.map(d=>`<option value="${esc(d.first+" "+d.last)}">${esc(d.first+" "+d.last)}</option>`).join("")}</select><button class="go" id="adm-ok">Zum Admin machen</button></div>`;
+  h+=`<div class="m" style="margin:6px 4px">Damit Admin-Änderungen auch technisch greifen, setze die Person unter „Teilen“ zusätzlich auf „Bearbeiter“ bzw. „Mitwirkende“.</div>`;
+  h+=`<h2>Angemeldete Eltern (${S.votes.length})</h2>`+(S.votes.length?S.votes.map((d,i)=>{const ids=kidIds(d),base=d.players||(d.player?[d.player]:[]),nm=((d.first||"")+" "+(d.last||"")).trim()||"Anmeldung "+(i+1);
+    return `<div class="card"><div class="row"><div class="grow t">${esc(nm)}</div><button class="f" data-ban="${esc(d.id)}">Entfernen</button></div><div style="margin-top:6px">${ids.map(pid=>{const p=S.players.find(x=>x.id===pid);return p?`<span class="chip tm-${esc(p.team)}">${esc(p.name)}${base.includes(pid)?` <a href="#" data-rmkid="${esc(d.id)}|${esc(pid)}" aria-label="Kind entfernen">✕</a>`:""}</span>`:""}).join("")}</div><select data-addkid="${esc(d.id)}" style="margin:8px 0 0"><option value="">＋ Kind hinzufügen …</option>${[...S.players].sort((a,b)=>a.name.localeCompare(b.name)).filter(p=>!ids.includes(p.id)).map(p=>`<option value="${esc(p.id)}">${esc(p.name)} (${esc(p.team)})</option>`).join("")}</select></div>`}).join(""):`<div class="card empty">Noch keine Anmeldungen.</div>`);
+  if(S.banned.length)h+=`<h2>Entfernte Eltern</h2>`+S.banned.map(b=>`<div class="card row"><div class="grow">${esc(b.name||"Unbekannt")}</div><button class="f" data-unban="${esc(b.id)}">Wieder zulassen</button></div>`).join("");
+  return h;
+}
+function viewSet0(){
+  const mv=t=>t==="Blau"?"Weiß":"Blau",byName=(a,b)=>a.name.localeCompare(b.name);
+  let h=`<h2>Rechte</h2><div class="card"><div class="t">🧑‍🏫 Trainer = Bearbeiter</div><div class="m">Dürfen alles ändern. Die Rolle vergibst du über „Teilen“ der App.</div><div class="t" style="margin-top:10px">👪 Eltern = Mitwirkende</div><div class="m">Sehen alles und stimmen nur für ihr Kind ab. Den Zugang entziehst du ebenfalls über „Teilen“.</div></div>`;
+  ["Blau","Weiß"].forEach(t=>{
+    const l=S.players.filter(p=>p.team===t).sort(byName);
+    h+=`<h2>${TEAMS[t]} · ${l.length}</h2>`+(l.length?l.map(p=>`<div class="card row"><div class="grow t">${esc(p.name)}</div><input data-nr="${esc(p.id)}" value="${esc(p.lbl||p.nr||"")}" placeholder="Nr." aria-label="Rückennummer" style="width:58px;margin:0;text-align:center"><button class="f" data-move="${esc(p.id)}">→ ${mv(t)}</button><button class="x" data-del="players/${esc(p.id)}" aria-label="Löschen">🗑</button></div>`).join(""):`<div class="card empty">Keine Spieler.</div>`);
+  });
+  const pls=[...S.players].sort(byName);
+  if(0)h+=`<h2>Angemeldete Eltern (${S.votes.length})</h2>`+(S.votes.length?S.votes.map((d,i)=>`<div class="card row"><div class="grow"><div class="t">${esc(((d.first||"")+" "+(d.last||"")).trim()||"Anmeldung "+(i+1))}</div><select data-rep="${esc(d.id)}" style="margin:0">${pls.some(p=>p.id===d.player)?"":'<option value="" selected>– kein Kind –</option>'}${pls.map(p=>`<option value="${esc(p.id)}" ${p.id===d.player?"selected":""}>${esc(p.name)} (${esc(p.team)})</option>`).join("")}</select></div><button class="f" data-ban="${esc(d.id)}">Entfernen</button></div>`).join(""):`<div class="card empty">Noch keine Anmeldungen.</div>`);
+  return h;
+}
+function viewSquad(){
+  let h="";
+  ["Blau","Weiß"].forEach(t=>{
+    const l=S.players.filter(p=>p.team===t).sort((a,b)=>(a.nr||99)-(b.nr||99)||a.name.localeCompare(b.name));
+    h+=`<h2>${TEAMS[t]} · ${l.length} Spieler</h2>`;
+    if(!l.length)h+=`<div class="card empty">Noch keine Spieler eingetragen.</div>`;
+    l.forEach(p=>h+=`<div class="card row"><div class="nr">${esc(p.lbl||p.nr||"•")}</div><div class="grow t">${esc(p.name)}</div>${admin?`<button class="x" data-del="players/${esc(p.id)}" aria-label="Löschen">🗑</button>`:""}</div>`);
+  });
+  if(0)h+=`<h2>Anmeldungen der Eltern</h2>`+S.votes.map((d,i)=>{const p=S.players.find(x=>x.id===d.player);return `<div class="card row"><div class="grow">Anmeldung ${i+1} → <b>${p?esc(p.name):"unbekannt"}</b></div><button class="x" data-reset="${esc(d.id)}" aria-label="Zuordnung zurücksetzen">↺</button></div>`}).join("");
+  if(admin)h+=`<h2>Spieler hinzufügen</h2><div class="card"><input id="p-name" placeholder="Vor- und Nachname"><input id="p-nr" type="number" min="1" max="99" placeholder="Trikotnummer (optional)"><select id="p-team"><option value="Blau">SKB U12 Blau</option><option value="Weiß">SKB U12 Weiß</option></select><button class="go" id="p-add">Spieler speichern</button></div>`;
+  return h;
+}
+function render(){
+  const y=scrollY,a=document.activeElement&&document.activeElement.id;
+  if(["ev-title","p-name","pick","reg-first","reg-last","ev-place","ev-maps","ev-coach","cm-text","m-place","m-maps","m-coach"].includes(a))return;
+  $app.innerHTML=(db&&me&&!isOwn&&banned()?bannedView():db&&me&&!isOwn&&ld.votes&&ld.players&&!reg()?onboard():tab==="cal"?viewCal():tab==="ov"?viewOv():tab==="vote"?viewVote():tab==="set"&&admin?viewSet():viewSquad())+(db?"":`<div class="empty">Bitte anmelden.</div>`);
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
+  scrollTo(0,y);renderModal();
+}
+function dlg(msg,ok){return new Promise(r=>{const o=document.createElement("div");o.className="ov";o.style.cssText="align-items:center;z-index:30";o.innerHTML=`<div class="card" style="width:min(340px,90%)"><div class="t" style="margin-bottom:12px"></div><div class="row">${ok?"":'<button class="f" data-n="1" style="flex:1">Abbrechen</button>'}<button class="go" data-y="1" style="flex:1;margin:0">OK</button></div></div>`;o.querySelector(".t").textContent=msg;o.onclick=e=>{const y=e.target.dataset.y,n=e.target.dataset.n;if(y||n){o.remove();r(!!y)}};document.body.appendChild(o)})}
+function confirm(m){return dlg(m,0)}
+function alert(m){dlg(m,1)}
+const $app=document.getElementById("app"),$m=document.getElementById("modal");let openId="";
+function renderModal(){
+  const e=openId&&S.events.find(x=>x.id===openId);
+  if(!e){$m.innerHTML="";return}
+  const sh=$m.querySelector(".sheet"),top=sh?sh.scrollTop:0;
+  const d=dt(e),q=encodeURIComponent(e.place||""),ro=[...roster(e)].sort((a,b)=>a.name.localeCompare(b.name));
+  const nav=(e.maps||"").startsWith("https://")?e.maps:e.place?`https://www.google.com/maps/dir/?api=1&destination=${q}`:"";
+  const cms=S.comments.filter(c=>c.event===e.id).sort((a,b)=>b.t-a.t);
+  const ic={ja:"✅",vl:"🤔",ne:"❌"};
+  let h=`<div class="ov" data-close="1"><div class="sheet"><button class="x close" data-close="1" aria-label="Schließen">✕</button><div class="t" style="font-size:20px;padding-right:36px">${esc(e.title)}</div><div class="m">${d.toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}${e.time?", "+tf(e.time):""}</div><span class="chip c-${esc(e.type)}">${esc(e.type)}</span><span class="chip tm-${esc(e.team)}">${e.team==="Beide"?"Beide Teams":TEAMS[e.team]}</span><h2>📍 Spielort</h2>`;
+  h+=e.place?`<div class="m">${esc(e.place)}</div><div class="map"><iframe src="https://www.google.com/maps?q=${q}&amp;output=embed" loading="lazy" referrerpolicy="no-referrer" title="Karte"></iframe></div>`:`<div class="card empty">Spielort noch nicht eingetragen.</div>`;
+  if(nav)h+=`<a class="nav" href="${esc(nav)}" target="_blank" rel="noopener">🧭 Navigation starten</a>`;
+  h+=`<h2>🧑‍🏫 Trainer</h2><div class="card">${e.coaches?esc(e.coaches):'<span class="m">Noch nicht eingetragen</span>'}</div><h2>👥 Kader (${ro.length})</h2><div class="card">${ro.length?ro.map(r=>`<div class="row" style="padding:5px 2px"><div class="grow">${esc(r.name)}${e.team==="Beide"?` <span class="m">· ${esc(r.team)}</span>`:""}</div><span>${ic[stat(e.id,r.id)]||'<span class="m">offen</span>'}</span></div>`).join(""):'<span class="m">Noch keine Spieler im Kader.</span>'}</div><h2>💬 Kommentare</h2>`;
+  h+=cms.length?cms.map(c=>`<div class="card"><div class="m">Trainer · ${new Date(c.t).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}${admin?` <button class="x" data-delc="${esc(c.id)}" aria-label="Löschen">🗑</button>`:""}</div>${esc(c.text)}</div>`).join(""):`<div class="card empty">Noch keine Kommentare.</div>`;
+  if(admin)h+=`<textarea id="cm-text" rows="2" placeholder="Kommentar für die Eltern …"></textarea><button class="go" id="cm-add">Kommentar senden</button><h2>✏️ Spiel bearbeiten</h2><div class="card"><input id="m-place" value="${esc(e.place)}" placeholder="Spielort / Adresse"><input id="m-maps" value="${esc(e.maps)}" placeholder="Google-Maps-Link (optional)"><input id="m-coach" value="${esc(e.coaches)}" placeholder="Trainer bei diesem Spiel"><div class="m" style="margin-top:10px">Kader für dieses Spiel:</div>${[...S.players].sort((a,b)=>a.team.localeCompare(b.team)||a.name.localeCompare(b.name)).map(p=>`<label class="m" style="display:flex;gap:8px;align-items:center;padding:4px 0"><input type="checkbox" class="sq" value="${esc(p.id)}" ${ro.some(r=>r.id===p.id)?"checked":""} style="width:auto;margin:0">${esc(p.name)} (${esc(p.team)})</label>`).join("")}<button class="go" id="ev-save">Speichern</button></div>`;
+  $m.innerHTML=h+"</div></div>";
+  const n=$m.querySelector(".sheet");if(n)n.scrollTop=top;
+}
+$app.onchange=async e=>{if(e.target.classList.contains("pick")){regKids[+e.target.dataset.pi]=e.target.value;return}
+if(e.target.dataset.addkid){try{const d=S.votes.find(x=>x.id===e.target.dataset.addkid),pid=e.target.value;if(d&&pid){const{id:_i,...dr}=d;await col("votes").doc(d.id).set({...dr,players:[...new Set([...(d.players||(d.player?[d.player]:[])),pid])],player:""})}}catch(x){alert("Das hat leider nicht geklappt.")}return}
+if(e.target.dataset.nr){try{const p=S.players.find(x=>x.id===e.target.dataset.nr);if(!p)return;const val=e.target.value.trim(),n=parseInt(val,10),{id,lbl,...pr}=p,o={...pr,nr:0};if(val&&String(n)===val)o.nr=n;else if(val)o.lbl=val;await col("players").doc(id).set(o)}catch(x){alert("Das hat leider nicht geklappt.")}return}const id=e.target.dataset.rep;if(!id)return;const d=S.votes.find(x=>x.id===id);
+  try{if(d&&e.target.value&&await confirm("Kind dieser Anmeldung ändern?"))await col("votes").doc(id).set({first:d.first||"",last:d.last||"",player:e.target.value,v:d.v||{}});else render()}catch(x){alert("Das hat leider nicht geklappt.")}};
+$m.onclick=async ev=>{
+  const t=ev.target;
+  try{
+    if(t.dataset.close){openId="";renderModal()}
+    else if(t.id==="cm-add"){const x=document.getElementById("cm-text").value.trim();if(!x)return;await col("comments").doc(uid()).set({event:openId,text:x,t:Date.now()})}
+    else if(t.dataset.delc){if(await confirm("Kommentar löschen?"))await col("comments").doc(t.dataset.delc).delete()}
+    else if(t.id==="ev-save"){const e=S.events.find(x=>x.id===openId);if(!e)return;
+      const{id,squad,...rest}=e,g=i=>$m.querySelector(i).value.trim();
+      const ids=[...$m.querySelectorAll(".sq:checked")].map(i=>i.value);
+      const def=S.players.filter(q=>e.team==="Beide"||q.team===e.team).map(q=>q.id);
+      const o={...rest,place:g("#m-place"),maps:g("#m-maps"),coaches:g("#m-coach")};
+      if(!(ids.length===def.length&&def.every(i=>ids.includes(i))))o.squad=ids;
+      await col("events").doc(id).set(o)}
+  }catch(err){alert("Das hat leider nicht geklappt. Bitte erneut versuchen.")}
+};
+document.querySelector("nav").onclick=e=>{const b=e.target.closest("button");if(b){tab=b.dataset.t;render();scrollTo(0,0)}};
+$app.onclick=async e=>{
+  const t=e.target.closest("[data-open],[data-f],[data-om],[data-nav],[data-mon],[data-day],[data-go],[data-del],[data-vote],[data-reset],[data-kid],[data-rmkid],#reg-more,[data-move],[data-ban],[data-unban],[data-demote],#adm-ok,#pick-ok,#ev-add,#p-add");if(!t)return;
+  try{
+    if(t.dataset.f){filter=t.dataset.f;render()}
+    else if(t.dataset.open){openId=t.dataset.open;render()}
+    else if(t.dataset.om){ovMode=t.dataset.om;render()}
+    else if(t.dataset.nav){const d=new Date(vy,vm+ +t.dataset.nav,1);vy=d.getFullYear();vm=d.getMonth();vd="";render()}
+    else if(t.dataset.mon){vm=+t.dataset.mon;ovMode="m";vd="";render()}
+    else if(t.dataset.day){vd=vd===t.dataset.day?"":t.dataset.day;render()}
+    else if(t.dataset.go){e.preventDefault();tab="vote";render();const el=document.getElementById("t-"+t.dataset.go);el&&el.scrollIntoView()}
+    else if(t.dataset.del){if(await confirm("Wirklich löschen?")){const[c,i]=t.dataset.del.split("/");await col(c).doc(i).delete()}}
+    else if(t.id==="reg-more"){regF=document.getElementById("reg-first").value;regL=document.getElementById("reg-last").value;regKids.push("");document.activeElement.blur();render()}
+    else if(t.dataset.kid){const[ev,pid]=t.dataset.kid.split("|"),e2=S.events.find(x=>x.id===ev);if(!e2)return;const el=kidsFor(e2),cur=(selKids[ev]||el.map(k=>k.id)).filter(i=>el.some(k=>k.id===i));selKids[ev]=cur.includes(pid)?cur.filter(i=>i!==pid):[...cur,pid];render()}
+    else if(t.dataset.rmkid){e.preventDefault();const[u2,pid]=t.dataset.rmkid.split("|"),d=S.votes.find(x=>x.id===u2);if(!d)return;const{id:_i,...dr}=d;await col("votes").doc(u2).set({...dr,players:(d.players||(d.player?[d.player]:[])).filter(i=>i!==pid),player:""})}
+    else if(t.dataset.vote){const[ev,s]=t.dataset.vote.split("|"),e2=S.events.find(x=>x.id===ev),d=S.votes.find(x=>x.id===me);
+      if(!d||!e2)return;const el=kidsFor(e2),sel=(selKids[ev]||el.map(k=>k.id)).filter(i=>el.some(k=>k.id===i));if(!sel.length)return;
+      const v={...(d.v||{})};let cur=v[ev];cur=cur&&cur.s!==undefined?(d.player?{[d.player]:cur}:{}):{...(cur||{})};
+      const all=sel.every(i=>cur[i]&&cur[i].s===s);sel.forEach(i=>{if(all)delete cur[i];else cur[i]={s,t:Date.now()}});v[ev]=cur;
+      await col("votes").doc(me).set({first:d.first||"",last:d.last||"",player:d.player||"",players:d.players||(d.player?[d.player]:[]),v})}
+    else if(t.dataset.vote&&0){const[ev,s]=t.dataset.vote.split("|"),e=S.events.find(x=>x.id===ev),d=myDoc();
+      if(!d||!e||!elig(e))return;
+      const v={...(d.v||{})};if(v[ev]&&v[ev].s===s)delete v[ev];else v[ev]={s,t:Date.now()};
+      await col("votes").doc(me).set({first:d.first||"",last:d.last||"",player:d.player,v})}
+    else if(t.id==="pick-ok"){const ids=[...new Set(regKids.filter(Boolean))],v=ids[0];
+      const f=document.getElementById("reg-first").value.trim(),l=document.getElementById("reg-last").value.trim();if(!f||!l||!v){alert("Bitte Vorname, Nachname und dein Kind angeben.");return}
+      if(await confirm("Angaben bestätigen? Die Anmeldung gilt dauerhaft."))await col("votes").doc(me).set({first:f,last:l,players:ids,v:{}})}
+    else if(t.dataset.ban){const d=S.votes.find(x=>x.id===t.dataset.ban),nm=d?((d.first||"")+" "+(d.last||"")).trim():"";
+      if(await confirm(`${nm||"Diese Anmeldung"} komplett aus der App entfernen?`)){await col("banned").doc(t.dataset.ban).set({name:nm,t:Date.now()});await col("votes").doc(t.dataset.ban).delete()}}
+    else if(t.dataset.unban){await col("banned").doc(t.dataset.unban).delete()}
+    else if(t.dataset.demote){const n=[...(admNames()||[])],i=+t.dataset.demote,x=n[i];if(x&&await confirm(`${x} zu Mitwirkenden ändern?`)){n.splice(i,1);await col("config").doc("admins").set({names:n})}}
+    else if(t.id==="adm-ok"){const x=document.getElementById("adm-add").value,n=[...(admNames()||[])];if(x){n.push(x);await col("config").doc("admins").set({names:n})}}
+    else if(t.dataset.move){const p=S.players.find(x=>x.id===t.dataset.move);if(!p)return;const nt=p.team==="Blau"?"Weiß":"Blau";
+      if(!await confirm(`${p.name} zu „${TEAMS[nt]}“ verschieben? Die Abstimmungsmöglichkeiten der Eltern passen sich an.`))return;
+      const{id,...pr}=p;await col("players").doc(id).set({...pr,team:nt});
+      for(const e of S.events){if(!e.squad)continue;const{id:eid,...er}=e,had=e.squad.includes(id),sq=e.squad.filter(i=>i!==id);
+        if(e.team==="Beide"?had:e.team===nt)sq.push(id);await col("events").doc(eid).set({...er,squad:sq})}}
+    else if(t.dataset.reset){if(confirm("Zuordnung dieser Anmeldung zurücksetzen? Die Abstimmungen dieser Anmeldung gehen verloren."))await col("votes").doc(t.dataset.reset).delete()}
+    else if(t.id==="ev-add"){const v=i=>document.getElementById(i).value.trim(),d=v("ev-date"),ti=v("ev-title");
+      if(!ti||!d){alert("Bitte Titel und Datum angeben.");return}
+      await col("events").doc(uid()).set({title:ti,date:d,time:v("ev-time"),place:v("ev-place"),maps:v("ev-maps"),coaches:v("ev-coach"),type:v("ev-type"),team:v("ev-team")})}
+    else if(t.id==="p-add"){const n=document.getElementById("p-name").value.trim();
+      if(!n){alert("Bitte einen Namen eingeben.");return}
+      await col("players").doc(uid()).set({name:n,nr:+document.getElementById("p-nr").value||0,team:document.getElementById("p-team").value})}
+  }catch(err){alert("Das hat leider nicht geklappt. Bitte erneut versuchen.")}
+};
+
+const watch=(n,k)=>col(n).onSnapshot(s=>{S[k]=s.docs.map(d=>({id:d.id,...d.data()}));ld[k]=1;calcAdmin();render()},()=>{});
+(async()=>{
+  render();
+  try{
+    await window.__ready;const user=await claude.use("user");db=await claude.use("db");if(window.__me){regF=window.__me.first;regL=window.__me.last}
+    pEdit=(await (user&&user.canEdit()))||false;isOwn=(await (user&&user.isOwner()))||false;me=user?await user.id():"";calcAdmin();
+    if(db){watch("events","events");watch("players","players");watch("votes","votes");watch("comments","comments");watch("config","config");watch("banned","banned")}
+  }catch(e){}
+  render();
+})();
+</script>
+</body>
+</html>

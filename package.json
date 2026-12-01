@@ -1,0 +1,14 @@
+{
+  "name": "skb-u12-team-app",
+  "version": "1.0.0",
+  "description": "Team-App für SKB U12 Blau und Weiß: Spielkalender, Kader und Elternabstimmung",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "license": "UNLICENSED"
+}
